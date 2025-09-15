@@ -1,0 +1,36 @@
+{
+  "name": "url-encurtador-monorepo",
+  "version": "1.0.0",
+  "description": "Sistema de encurtamento de URLs com React e Node.js",
+  "private": true,
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File start.ps1",
+    "dev": "powershell -ExecutionPolicy Bypass -File start.ps1",
+    "install:all": "npm run install:server && npm run install:web",
+    "install:server": "cd server && npm install",
+    "install:web": "cd web && npm install",
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "cd server && npm run build",
+    "build:web": "cd web && npm run build",
+    "db:up": "cd server && docker-compose up -d",
+    "db:down": "cd server && docker-compose down",
+    "db:migrate": "cd server && npm run db:migrate",
+    "db:generate": "cd server && npm run db:generate",
+    "clean": "npm run clean:server && npm run clean:web",
+    "clean:server": "cd server && if exist node_modules rmdir /s /q node_modules && if exist dist rmdir /s /q dist",
+    "clean:web": "cd web && if exist node_modules rmdir /s /q node_modules && if exist dist rmdir /s /q dist"
+  },
+  "keywords": [
+    "url-shortener",
+    "react",
+    "nodejs",
+    "typescript",
+    "postgresql"
+  ],
+  "author": "Gustavo",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "web"
+  ]
+}
